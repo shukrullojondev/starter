@@ -1,0 +1,20 @@
+<div class="overflow-x-auto border-b border-slate-100">
+  <table aria-label="<%= label %>" class="w-full text-left text-sm">
+    <thead class="border-b border-slate-200 bg-slate-50 text-slate-600">
+      <tr>
+        <% for (const column of columns) { %>
+          <th scope="col" class="px-4 py-3 font-semibold"><%= column %></th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody id="<%= bodyId %>" class="divide-y divide-slate-100">
+      <% for (const row of rows) { %>
+        <tr class="hover:bg-slate-50">
+          <% for (const cell of row) { %>
+            <td class="px-4 py-3 text-slate-700"><%= cell %></td>
+          <% } %>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>

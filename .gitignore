@@ -1,0 +1,4 @@
+/.env
+/database/*.sqlite3*
+/node_modules/
+/app/public/css/styles.css

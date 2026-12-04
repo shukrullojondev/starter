@@ -1,0 +1,11 @@
+{
+  "tailwindCSS.experimental.configFile": "app/tailwind.css",
+  "prettier.documentSelectors": ["**/*.ejs"],
+  "[ejs]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "editor.quickSuggestions": {
+      "strings": "on"
+    }
+  }
+}

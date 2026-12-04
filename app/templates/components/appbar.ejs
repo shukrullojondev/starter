@@ -1,0 +1,16 @@
+<%
+  const parentSegments = currentViewPath.split("/").filter(Boolean).slice(0, -1);
+  const parentPath = `/${parentSegments.join("/")}`;
+%>
+<div class="flex flex-wrap items-center gap-3 px-3">
+  <a
+    href="<%= langPrefix + parentPath %>"
+    aria-label="<%= translations.ariaLabel.back %>"
+    class="flex size-10 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-200 hover:text-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+  >
+    <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+  </a>
+  <h1 class="text-lg font-semibold tracking-tight text-slate-900">
+    <%= title %>
+  </h1>
+</div>

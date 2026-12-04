@@ -1,0 +1,26 @@
+<header class="p-2">
+  <div class="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 shadow-xs">
+    <button
+      id="sidebar-toggler"
+      aria-label="<%= translations.ariaLabel.menu %>"
+      class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+    </button>
+    <span class="flex-1"></span>
+    <select
+      id="language-select"
+      aria-label="<%= translations.ariaLabel.language %>"
+      class="h-10 max-w-full cursor-pointer rounded-lg bg-blue-50 px-2 text-sm font-semibold text-blue-700 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    >
+      <option lang="uz" value="<%= '/uz' + currentViewPath %>" <%= lang === 'uz' ? 'selected' : '' %>>O‘zbekcha</option>
+      <option lang="ru" value="<%= '/ru' + currentViewPath %>" <%= lang === 'ru' ? 'selected' : '' %>>Русский</option>
+    </select>
+    <button
+      aria-label="<%= translations.ariaLabel.notifications %>"
+      class="flex size-10 cursor-pointer items-center justify-center rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+    >
+      <span class="material-symbols-outlined" aria-hidden="true">notifications</span>
+    </button>
+  </div>
+</header>

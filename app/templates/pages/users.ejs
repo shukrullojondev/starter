@@ -1,0 +1,134 @@
+<%
+  const copy = translations.users;
+  const ariaLabel = translations.ariaLabel.users;
+  const focus = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600";
+  const primary = `inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-700 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800 ${focus}`;
+  const field = "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 focus:border-blue-600 focus:outline-2 focus:outline-blue-600";
+%>
+
+<section
+  id="users-page"
+  aria-label="<%= ariaLabel.list %>"
+  data-copy="<%= JSON.stringify({ ...copy, ariaLabel }) %>"
+  class="flex flex-1 flex-col rounded-xl border border-slate-200 bg-white shadow-xs"
+>
+  <div class="flex flex-wrap items-center justify-end gap-3 border-b border-slate-200 px-4 py-3">
+    <!-- <p class="text-sm text-slate-600"><%= copy.local %></p> -->
+    <button type="button" data-user-action="create" class="<%= primary %>">
+      <span class="material-symbols-outlined" aria-hidden="true"
+        >person_add</span
+      >
+      <%= copy.create %>
+    </button>
+  </div>
+
+  <p id="users-status" role="status" class="px-4 py-2 text-sm text-slate-700" hidden></p>
+
+  <div class="flex flex-1 flex-col">
+    <%- include("../components/table.ejs", {
+      label: ariaLabel.list,
+      columns: [copy.name, copy.login, copy.actions],
+      bodyId: "users-rows",
+      rows: [],
+    }) %>
+    <p id="users-empty" class="m-auto px-4 py-10 text-center text-sm text-slate-600">
+      <%= copy.empty %>
+    </p>
+  </div>
+
+  <%- include("../components/pagination.ejs", {
+    id: "users-pagination",
+    label: ariaLabel.pagination,
+    copy: translations.pagination,
+  }) %>
+
+  <template id="users-row">
+    <tr class="hover:bg-slate-50">
+      <th
+        scope="row"
+        data-user-name
+        class="min-w-28 px-4 py-3 font-semibold wrap-break-words text-slate-900"
+      ></th>
+      <td
+        data-user-login
+        class="min-w-24 px-4 py-3 break-all text-slate-600"
+      ></td>
+      <td class="px-4 py-2">
+        <div class="flex flex-wrap gap-1">
+          <button
+            type="button"
+            data-user-action="edit"
+            class="cursor-pointer rounded-lg px-2 py-1.5 font-medium text-blue-700 hover:bg-blue-50 <%= focus %>"
+          >
+            <%= copy.edit %>
+          </button>
+          <button
+            type="button"
+            data-user-action="delete"
+            class="cursor-pointer rounded-lg px-2 py-1.5 font-medium text-red-700 hover:bg-red-50 <%= focus %>"
+          >
+            <%= copy.delete %>
+          </button>
+        </div>
+      </td>
+    </tr>
+  </template>
+
+  <dialog
+    id="user-dialog"
+    aria-labelledby="user-dialog-title"
+    class="fixed inset-0 m-auto max-h-[90dvh] w-11/12 max-w-md overflow-y-auto rounded-xl border border-slate-200 bg-white p-5 text-slate-900 shadow-xl backdrop:bg-slate-950/50 sm:p-6"
+  >
+    <h2
+      id="user-dialog-title"
+      class="text-xl font-semibold tracking-tight"
+    ></h2>
+    <form id="user-form" method="dialog" class="mt-5 space-y-4">
+      <label class="block space-y-1.5 text-sm font-medium">
+        <span><%= copy.name %></span>
+        <input
+          id="user-name"
+          name="name"
+          type="text"
+          required
+          maxlength="80"
+          autofocus
+          class="<%= field %>"
+        />
+      </label>
+      <label class="block space-y-1.5 text-sm font-medium">
+        <span><%= copy.login %></span>
+        <input
+          id="user-login"
+          name="login"
+          type="text"
+          required
+          maxlength="40"
+          autocapitalize="off"
+          spellcheck="false"
+          class="<%= field %>"
+        />
+      </label>
+      <p
+        id="user-form-error"
+        role="alert"
+        class="text-sm text-red-700"
+        hidden
+      ></p>
+      <div
+        class="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-4"
+      >
+        <button
+          type="button"
+          data-user-action="cancel"
+          class="min-h-10 cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-100 <%= focus %>"
+        >
+          <%= copy.cancel %>
+        </button>
+        <button type="submit" class="<%= primary %>"><%= copy.save %></button>
+      </div>
+    </form>
+  </dialog>
+</section>
+
+<script type="module" src="/assets/js/users.js"></script>
