@@ -1,4 +1,3 @@
-const { checkCredentials } = require("../../auth/credentials");
 const { hasSession, setSessionCookie } = require("../../auth/session");
 
 const formType = "application/x-www-form-urlencoded";
@@ -35,7 +34,7 @@ module.exports = async function (fastify) {
 
     if (!(request.body instanceof URLSearchParams)) return reply.code(415).send();
     const next = returnPath(reply.locals.langPrefix, request.body.get("next"));
-    if (!(await checkCredentials(request.body.get("username"), request.body.get("password")))) {
+    if (!(await fastify.adminAuth.verify(request.body.get("username"), request.body.get("password")))) {
       return reply.code(401).viewAsync("pages/login.ejs", { next, invalid: true });
     }
 

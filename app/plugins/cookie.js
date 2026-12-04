@@ -1,7 +1,7 @@
 const cookie = require("@fastify/cookie");
-const { getSessionKey } = require("../auth/credentials");
 
 module.exports = async function cookiePlugin(fastify) {
-  fastify.register(cookie, { secret: await getSessionKey() });
+  fastify.register(cookie, { secret: fastify.adminAuth.sessionKey });
 };
 module.exports[Symbol.for("skip-override")] = true;
+module.exports[Symbol.for("plugin-meta")] = { name: "cookie", dependencies: ["admin-auth"] };

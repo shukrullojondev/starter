@@ -51,7 +51,7 @@ fastify.register(async function (view) {
 });
 
 async function start() {
-  if (process.env.NODE_ENV === "development") {
+  if ((process.env.NODE_ENV || "development") === "development") {
     await require("../scripts/build-css")();
   }
 

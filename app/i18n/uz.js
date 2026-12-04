@@ -2,7 +2,6 @@ module.exports = {
   home: "Bosh sahifa",
   about: "Dastur haqida",
   settings: "Sozlamalar",
-  content: "Mazmun",
   footer: "Sahifaning pastki qismi",
   login: {
     title: "Ilovaga kirish",
@@ -49,7 +48,6 @@ module.exports = {
   },
   users: {
     title: "Foydalanuvchilar",
-    local: "Yozuvlar shu brauzerda saqlanadi.",
     create: "Foydalanuvchi qo‘shish",
     edit: "Tahrirlash",
     editTitle: "Foydalanuvchini tahrirlash",

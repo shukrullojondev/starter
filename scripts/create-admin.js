@@ -1,5 +1,6 @@
 const { randomBytes, scryptSync } = require("node:crypto");
-const { adminId, adminTable, findAdmin, openDatabase } = require("../database/admin");
+const { adminId, adminTable, findAdmin } = require("../app/auth/credentials");
+const { openDatabase } = require("../app/plugins/knex");
 
 async function configureAdmin(username, reset) {
   if (!reset && (!/^[\w.-]+$/.test(username) || username.length > 255)) {
@@ -10,7 +11,16 @@ async function configureAdmin(username, reset) {
   let password;
   try {
     if (!(await db.schema.hasTable(adminTable))) {
-      throw new Error("Run npm run migrate to create the admin table first.");
+      if (reset) throw new Error("Run npm run create-admin first.");
+      try {
+        await db.schema.createTable(adminTable, (table) => {
+          table.integer("id").primary();
+          table.string("username", 255).notNullable();
+          table.string("password_hash", 255).notNullable();
+        });
+      } catch (error) {
+        if (!(await db.schema.hasTable(adminTable))) throw error;
+      }
     }
     const admin = await findAdmin(db);
     if (reset && !admin) throw new Error("Run npm run create-admin first.");

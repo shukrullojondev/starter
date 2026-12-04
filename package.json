@@ -2,9 +2,8 @@
   "name": "fastify-starter",
   "version": "1.0.0",
   "description": "starter template",
-  "main": "index.js",
   "scripts": {
-    "start": "node --env-file=.env app/index.js",
+    "start": "node --env-file-if-exists=.env app/index.js",
     "dev": "nodemon --watch app --watch scripts --ext js,cjs,mjs,json,ejs,css --ignore app/public/css/styles.css --exec \"node --env-file-if-exists=.env\" app/index.js",
     "build-css": "node scripts/build-css.js",
     "create-admin": "node --env-file-if-exists=.env scripts/create-admin.js",
@@ -21,7 +20,6 @@
     "@fastify/autoload": "^6.6.0",
     "@fastify/basic-auth": "^6.3.1",
     "@fastify/cookie": "^11.1.5",
-    "@fastify/multipart": "^10.1.9",
     "@fastify/static": "^11.0.0",
     "@fastify/view": "^12.0.1",
     "ejs": "^7.0.2",
@@ -32,7 +30,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "autoprefixer": "^10.7.1",
     "nodemon": "^3.1.14",
     "postcss": "^8.5.34",
     "prettier": "^3.10.2",
