@@ -1,5 +1,6 @@
 const path = require('node:path');
 const migrations = { directory: path.join(__dirname, 'migrations') };
+const seeds = { directory: path.join(__dirname, 'seeds') };
 
 function sqlite(environment) {
   return {
@@ -11,7 +12,8 @@ function sqlite(environment) {
         connection.run('PRAGMA foreign_keys = ON', error => done(error, connection));
       }
     },
-    migrations
+    migrations,
+    seeds
   };
 }
 
@@ -21,6 +23,6 @@ development.migrations = { ...migrations, disableMigrationsListValidation: true 
 
 module.exports = {
   development,
-  staging: { client: 'mysql2', connection: process.env.DATABASE_URL, migrations },
+  staging: { client: 'mysql2', connection: process.env.DATABASE_URL, migrations, seeds },
   production: sqlite('production')
 };

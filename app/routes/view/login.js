@@ -1,4 +1,4 @@
-const { hasSession, setSessionCookie } = require("../../auth/session");
+const { allowsRequestOrigin, hasSession, setSessionCookie } = require("../../auth/session");
 
 const formType = "application/x-www-form-urlencoded";
 const publicView = { publicView: true };
@@ -24,11 +24,7 @@ module.exports = async function (fastify) {
   });
 
   fastify.post("/login", { config: publicView, bodyLimit: 8192 }, async (request, reply) => {
-    const { origin, "sec-fetch-site": fetchSite } = request.headers;
-    if (
-      fetchSite === "cross-site" ||
-      (origin && origin !== `http://${request.host}` && origin !== `https://${request.host}`)
-    ) {
+    if (!allowsRequestOrigin(request)) {
       throw Object.assign(new Error("Invalid login origin"), { statusCode: 403 });
     }
 

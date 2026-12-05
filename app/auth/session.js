@@ -3,6 +3,14 @@ const { randomBytes } = require("node:crypto");
 const cookieName = "fastify_session";
 const sessionSeconds = 8 * 60 * 60;
 
+function allowsRequestOrigin(request) {
+  const { origin, "sec-fetch-site": fetchSite } = request.headers;
+  return (
+    fetchSite !== "cross-site" &&
+    (!origin || origin === `http://${request.host}` || origin === `https://${request.host}`)
+  );
+}
+
 function setSessionCookie(request, reply) {
   const expires = Math.floor(Date.now() / 1000) + sessionSeconds;
   const payload = `${expires}.${randomBytes(16).toString("hex")}`;
@@ -27,4 +35,4 @@ function hasSession(request) {
   return Number(expires) > Math.floor(Date.now() / 1000);
 }
 
-module.exports = { hasSession, setSessionCookie };
+module.exports = { allowsRequestOrigin, hasSession, setSessionCookie };
