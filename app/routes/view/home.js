@@ -1,14 +1,10 @@
-/**
- *
- * @param {import('fastify').FastifyInstance} fastify
- * @param {Record<string, string>} options
- */
-module.exports = async function (fastify, options) {
-  fastify.get("/", async (request, reply) => {
-    return await reply.viewAsync(
-      "pages/index.ejs",
-      { title: reply.locals.translations.home },
-      { layout: "layouts/main.ejs" },
-    );
-  });
+const { h } = require("preact");
+const { Page } = require("../../.build/pages.cjs");
+
+module.exports = async function (fastify) {
+  fastify.get("/", async (request, reply) =>
+    reply.preact(h(Page, { ...reply.locals, name: "home" }), {
+      document: true,
+    }),
+  );
 };

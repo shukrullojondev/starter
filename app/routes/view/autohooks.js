@@ -1,21 +1,32 @@
 const dictionaries = require("../../i18n");
-const { hasSession } = require("../../auth/session");
+const { authenticateSession } = require("../../utils/auth/session");
 
 module.exports = async function (fastify) {
   const basicAuth = fastify.auth([fastify.basicAuth]);
 
-  fastify.addHook("onRequest", (request, reply, done) => {
+  fastify.addHook("onRequest", async (request, reply) => {
     const { lang } = request.params;
-    if (!Object.hasOwn(dictionaries, lang)) return done();
+    if (!Object.hasOwn(dictionaries, lang)) return;
 
     reply.header("Cache-Control", "no-store");
-    if (request.routeOptions.config.publicView || hasSession(request)) return done();
+    if (
+      request.routeOptions.config.publicView ||
+      (await authenticateSession(request))
+    )
+      return;
 
-    basicAuth(request, reply, (error) => {
-      if (!error || error.statusCode !== 401) return done(error);
-
+    try {
+      await new Promise((resolve, reject) =>
+        basicAuth(request, reply, (error) =>
+          error ? reject(error) : resolve(),
+        ),
+      );
+    } catch (error) {
+      if (error.statusCode !== 401) throw error;
       const query = new URLSearchParams({ next: request.url });
-      reply.removeHeader("WWW-Authenticate").redirect(`/${lang}/login?${query}`, 302);
-    });
+      return reply
+        .removeHeader("WWW-Authenticate")
+        .redirect(`/${lang}/login?${query}`, 302);
+    }
   });
 };

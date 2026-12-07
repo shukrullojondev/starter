@@ -36,10 +36,13 @@ fastify.register(async function (view) {
     const [pathname] = request.url.split("?", 1);
     const [, , ...viewSegments] = pathname.split("/");
 
-    reply.locals.lang = lang;
-    reply.locals.langPrefix = `/${lang}`;
-    reply.locals.currentViewPath = `/${viewSegments.join("/")}`;
-    reply.locals.translations = dictionaries[lang];
+    reply.locals = {
+      lang,
+      langPrefix: `/${lang}`,
+      currentViewPath: `/${viewSegments.join("/")}`,
+      translations: dictionaries[lang],
+      account: request.account,
+    };
   });
 
   view.register(autoload, {
@@ -52,7 +55,7 @@ fastify.register(async function (view) {
 
 async function start() {
   if ((process.env.NODE_ENV || "development") === "development") {
-    await require("../scripts/build-css")();
+    await require("../scripts/build")();
   }
 
   await fastify.listen({ host: "127.0.0.1", port: 3300 });

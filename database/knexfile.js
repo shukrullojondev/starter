@@ -17,12 +17,8 @@ function sqlite(environment) {
   };
 }
 
-const development = sqlite('development');
-// shortcut: Existing dev databases reference old migrations, restore those files before re-enabling validation.
-development.migrations = { ...migrations, disableMigrationsListValidation: true };
-
 module.exports = {
-  development,
+  development: sqlite('development'),
   staging: { client: 'mysql2', connection: process.env.DATABASE_URL, migrations, seeds },
   production: sqlite('production')
 };

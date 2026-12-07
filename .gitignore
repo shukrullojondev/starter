@@ -2,3 +2,5 @@
 /database/*.sqlite3*
 /node_modules/
 /app/public/css/styles.css
+/app/.build/
+/app/public/js/
